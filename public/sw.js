@@ -1,5 +1,5 @@
 /**
- * 身内ポータルの Service Worker。
+ * 超乱闘（身内ポータル）の Service Worker。
  *
  * 役割は2つだけ。欲張らない。
  *   1. Web Push を受け取って通知を出す（これが無いと定時通知ができない）
@@ -41,7 +41,7 @@ self.addEventListener('fetch', (event) => {
 });
 
 self.addEventListener('push', (event) => {
-    let data = { title: '身内ポータル', body: '', url: '/dashboard' };
+    let data = { title: '超乱闘', body: '', url: '/dashboard' };
 
     try {
         if (event.data) data = { ...data, ...event.data.json() };

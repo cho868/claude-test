@@ -1,4 +1,4 @@
-# CLAUDE.md — 身内ポータル 開発メモリ
+# CLAUDE.md — 超乱闘（旧: 身内ポータル） 開発メモリ
 
 > このファイルは新しい会話でも自動的に読み込まれます。
 > 会話を移行したら、まずこれと `README.md`（機能一覧）を読んでから作業を始めてください。
@@ -8,7 +8,11 @@
 
 ## 1. このプロジェクトは何か
 
-**身内ポータル（Uchiwa Portal）** — 友人・家族だけが使う招待制のポータルサイト。
+**超乱闘（Cho-Ranto）**（旧称: 身内ポータル / Uchiwa Portal）— 友人・家族だけが使う招待制のポータルサイト。
+- サイト名は `.env` の `APP_NAME`（`config('app.name')`）。ラズパイの `.env` も `APP_NAME="超乱闘"` にする。
+- ロゴ: `<x-logo>`（`size="lg"` で大）＋ `<x-brand-head />`（フォント・favicon を `<head>` に）。
+  マークは衝撃バースト＋稲妻の**図形のみ**（SVG と `scripts/make-icons.php` で同じ座標）。
+  文字は Google Fonts「Dela Gothic One」を `text=` で3文字だけサブセット読み込み。
 ログインでポイントが貯まって称号が上がり、便利ツールを詰め込んだ「秘密基地」。
 
 - **リポジトリ**: `cho868/claude-test`
@@ -173,6 +177,11 @@ cd /var/www/portal && sudo bash deploy/deploy-app.sh main
 ## 6. 直近の状態（2026-09-30）
 
 ### 最後にやったこと
+**⚡ サイト名を「超乱闘」に変更 + ロゴ作成（2026-11-30）**
+- ナビ／ログイン画面のロゴ、PWAアイコン（`php scripts/make-icons.php` で再生成済み）、favicon（`public/icons/logo.svg`）、manifest、Push の既定タイトル。
+- 本番に反映するにはラズパイの `.env` の `APP_NAME` 変更が必要（デプロイだけでは変わらない）。
+- `deploy/*.md` や資料シーダー内の「身内ポータル」は過去の記録なのでそのまま。
+
 **✅ タスク管理（`/tasks`）を追加**（下の「PWAを別に作るか」の方針どおり、ポータルの1機能として）
 - `tasks` テーブル1枚。完了は `done_at` を入れるだけ（履歴テーブルなし）。既定は `private`、
   `Task::canBeViewedBy()` に **admin バイパスなし**（日記と同じ扱い。お金・手続きの話が入るため）。

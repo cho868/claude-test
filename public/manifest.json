@@ -1,8 +1,8 @@
 {
     "id": "/",
-    "name": "身内ポータル",
-    "short_name": "ポータル",
-    "description": "身内専用のポータル。ソシャゲの日課チェックと通知、便利ツール。",
+    "name": "超乱闘",
+    "short_name": "超乱闘",
+    "description": "超乱闘 — 身内専用のポータル。ソシャゲの日課チェックと通知、便利ツール。",
     "lang": "ja",
     "start_url": "/dashboard",
     "scope": "/",
