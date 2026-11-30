@@ -2,6 +2,10 @@
 @section('title', 'ダッシュボード')
 
 @section('content')
+<div class="mb-6 overflow-hidden rounded-2xl shadow-sm">
+    <x-logo size="banner" />
+</div>
+
 <div class="grid gap-6 lg:grid-cols-3">
     {{-- 左: マイステータス --}}
     <div class="space-y-6 lg:col-span-2">

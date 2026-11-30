@@ -10,9 +10,10 @@
 
 **超乱闘（Cho-Ranto）**（旧称: 身内ポータル / Uchiwa Portal）— 友人・家族だけが使う招待制のポータルサイト。
 - サイト名は `.env` の `APP_NAME`（`config('app.name')`）。ラズパイの `.env` も `APP_NAME="超乱闘"` にする。
-- ロゴ: `<x-logo>`（`size="lg"` で大）＋ `<x-brand-head />`（フォント・favicon を `<head>` に）。
-  マークは衝撃バースト＋稲妻の**図形のみ**（SVG と `scripts/make-icons.php` で同じ座標）。
-  文字は Google Fonts「Dela Gothic One」を `text=` で3文字だけサブセット読み込み。
+- ロゴは**本人が用意した画像**（山水画の上に朱の筆文字「超乱闘 / CHORANTO」）。`public/images/brand/`
+  - `<x-logo>`（ナビ: アイコン＋筆文字）/ `size="hero"`（16:9。ログイン画面）/ `size="banner"`（3:1。ダッシュボード上部）
+  - `<x-brand-head />` を両レイアウトの `<head>` に（ナビ文字の「Yuji Syuku」を `text=` で3文字だけ＋favicon）
+  - PWAアイコン・favicon は `php scripts/make-icons.php` がロゴ画像から**「超」の朱色だけを切り抜いて**和紙色の地に置き直す（GD・フォント不要）。
 ログインでポイントが貯まって称号が上がり、便利ツールを詰め込んだ「秘密基地」。
 
 - **リポジトリ**: `cho868/claude-test`
@@ -41,7 +42,7 @@ npm も Vite も**使っていない**。CSS/JS を足すときは CDN か Blade
 `public/manifest.json` と `public/sw.js` を直接置いてあるだけ。両レイアウトの `<head>` から読ませている。
 - Service Worker の役割は **Web Push の受け口** と **オフライン案内（`public/offline.html`）** の2つだけ。
   ログイン後のHTMLはキャッシュしない（古い内容が出る/端末に残るのを避ける）。
-- アイコンは `php scripts/make-icons.php` が GD で生成（画像ファイルを外から持ち込まない）。
+- アイコンは `php scripts/make-icons.php` が GD で生成（元はロゴ画像 `public/images/brand/logo-1280.webp`）。
 - **Push は Laravel 側からしか送れない**。Service Worker は自力で時刻トリガーを起こせず、
   `TimestampTrigger` は Chrome の Origin Trial 止まりで **iOS Safari は非対応**。
   つまり「定時通知がほしい＝サーバーが要る」。静的PWA単体でやろうとしないこと。
@@ -178,7 +179,8 @@ cd /var/www/portal && sudo bash deploy/deploy-app.sh main
 
 ### 最後にやったこと
 **⚡ サイト名を「超乱闘」に変更 + ロゴ作成（2026-11-30）**
-- ナビ／ログイン画面のロゴ、PWAアイコン（`php scripts/make-icons.php` で再生成済み）、favicon（`public/icons/logo.svg`）、manifest、Push の既定タイトル。
+- 本人が用意したロゴ画像をログイン画面・ダッシュボード上部に。ナビは「超」アイコン＋筆文字。
+  PWAアイコン/favicon はロゴ画像から「超」を切り抜いて生成。manifest、Push の既定タイトルも変更。
 - 本番に反映するにはラズパイの `.env` の `APP_NAME` 変更が必要（デプロイだけでは変わらない）。
 - `deploy/*.md` や資料シーダー内の「身内ポータル」は過去の記録なのでそのまま。
 

@@ -17,7 +17,7 @@
 </head>
 <body class="flex min-h-full items-center justify-center bg-gradient-to-br from-slate-900 to-slate-700 px-4 py-12">
     <div class="w-full max-w-md">
-        <h1 class="mb-8 flex justify-center"><x-logo size="lg" /></h1>
+        <h1 class="mb-6 overflow-hidden rounded-2xl shadow-xl"><x-logo size="hero" /></h1>
         <div class="rounded-2xl bg-white p-8 shadow-xl">
             @if (session('status'))
                 <div class="mb-4 rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
